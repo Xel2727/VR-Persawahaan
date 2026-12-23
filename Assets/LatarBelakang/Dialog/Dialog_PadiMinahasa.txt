@@ -1,0 +1,43 @@
+# NPC: Pak Tani
+# Lokasi: pinggir jalur sawah dekat spawn
+# Format: satu halaman dipisah oleh baris ---
+# Naskah untuk dubbing: NPC_Padi_01.wav ... NPC_Padi_10.wav
+# Nada: hangat, sabar, seperti bercerita ke pengunjung.
+
+Selamat datang di sawah kami. Saya Pak Tani, sudah lama menggarap padi di Minahasa. Sawah bagi kami bukan hanya tempat bekerja, tetapi bagian dari kehidupan kampung.
+
+---
+
+Tanah Minahasa subur karena berasal dari gunung berapi. Udara di dataran tinggi seperti Tondano dan Langowan sejuk, dan air mengalir dari mata air pegunungan. Itu sebabnya padi tumbuh baik di sini.
+
+---
+
+Sebelum menanam, kami membersihkan rumput, mencangkul, dan membajak tanah. Di petak yang luas, traktor membantu; di petak sempit, cangkul masih dipakai. Tanah diratakan, lalu dibuat pematang supaya air tertahan.
+
+---
+
+Benih padi dipilih yang sehat, direndam, lalu disemai di petak kecil. Setelah sekitar tiga minggu, bibit dipindahkan dengan hati-hati agar akarnya tidak rusak.
+
+---
+
+Menanam padi dilakukan bersama-sama. Kami mengenal mapalus, gotong royong warga. Bibit ditanam berbaris dengan jarak yang cukup agar semua mendapat cahaya dan makanan.
+
+---
+
+Setelah ditanam, sawah dirawat setiap hari. Air diatur, rumput disiangi, dan hama diperiksa. Pupuk diberikan secukupnya, organik bila memungkinkan, supaya tanah tetap sehat.
+
+---
+
+Padi melewati tahap beranak, berbunga, lalu mengisi bulir. Dari tanam sampai panen sekitar tiga sampai empat bulan, tergantung varietas dan cuaca.
+
+---
+
+Saat bulir menguning dan merunduk, waktunya panen. Air dikurangi, padi dipotong dengan sabit atau mesin, lalu dijemur dan dirontokkan.
+
+---
+
+Setelah kering, padi digiling menjadi beras. Jerami bisa dikembalikan ke sawah, dan sekam punya banyak kegunaan. Bagi kami, panen adalah kerja bersama dan rasa syukur.
+
+---
+
+Itulah cerita singkat tentang sawah di Minahasa. Silakan jelajahi petak-petak ini, naik traktor, dan lihat sendiri bagaimana padi tumbuh. Jagalah sawah, karena tanah ini menjaga hidup kami.

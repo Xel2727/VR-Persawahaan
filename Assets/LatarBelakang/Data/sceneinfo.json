@@ -613,276 +613,6 @@
    "library": null
   },
   {
-   "name": "M_Padi_A",
-   "baseColorLinear": [
-    0.07,
-    0.32,
-    0.016
-   ],
-   "baseColorSrgb": [
-    0.29337,
-    0.60124,
-    0.13335
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_B",
-   "baseColorLinear": [
-    0.105,
-    0.39,
-    0.03
-   ],
-   "baseColorSrgb": [
-    0.35749,
-    0.65763,
-    0.18975
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_Baris",
-   "baseColorLinear": [
-    0.038,
-    0.195,
-    0.01
-   ],
-   "baseColorSrgb": [
-    0.21508,
-    0.47887,
-    0.09985
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_C",
-   "baseColorLinear": [
-    0.05,
-    0.25,
-    0.01
-   ],
-   "baseColorSrgb": [
-    0.2478,
-    0.5371,
-    0.09985
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_D",
-   "baseColorLinear": [
-    0.14,
-    0.45,
-    0.048
-   ],
-   "baseColorSrgb": [
-    0.41002,
-    0.70141,
-    0.24269
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_Rumpun",
-   "baseColorLinear": [
-    0.17,
-    0.47,
-    0.05
-   ],
-   "baseColorSrgb": [
-    0.4492,
-    0.71524,
-    0.2478
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_Tegak_1",
-   "baseColorLinear": [
-    0.3,
-    0.62,
-    0.075
-   ],
-   "baseColorSrgb": [
-    0.58383,
-    0.80947,
-    0.30353
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_Tegak_2",
-   "baseColorLinear": [
-    0.36,
-    0.7,
-    0.095
-   ],
-   "baseColorSrgb": [
-    0.63425,
-    0.85431,
-    0.34064
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_Tegak_3",
-   "baseColorLinear": [
-    0.25,
-    0.55,
-    0.055
-   ],
-   "baseColorSrgb": [
-    0.5371,
-    0.76738,
-    0.26007
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
-   "name": "M_Padi_Tegak_4",
-   "baseColorLinear": [
-    0.42,
-    0.76,
-    0.12
-   ],
-   "baseColorSrgb": [
-    0.67998,
-    0.886,
-    0.38109
-   ],
-   "metallic": 0.0,
-   "roughness": 0.9,
-   "alpha": 1.0,
-   "emission": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emissionStrength": 0.0,
-   "texture": null,
-   "textureFile": null,
-   "blendMethod": "HASHED",
-   "backfaceCulling": false,
-   "library": null
-  },
-  {
    "name": "M_Pematang_Tanah",
    "baseColorLinear": [
     0.24,
@@ -1691,6 +1421,118 @@
    "blendMethod": "HASHED",
    "backfaceCulling": false,
    "library": null
+  },
+  {
+   "name": "M_Padi_Tanah_Baked",
+   "baseColorLinear": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "baseColorSrgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.9,
+   "alpha": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "texture": "Padi_Tanah_Baked2",
+   "textureFile": "T_Tanah_Baked.png",
+   "blendMethod": "HASHED",
+   "backfaceCulling": false,
+   "library": null,
+   "vertexColors": false
+  },
+  {
+   "name": "M_Padi_Daun_3D",
+   "baseColorLinear": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "baseColorSrgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.62,
+   "alpha": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "texture": null,
+   "textureFile": null,
+   "blendMethod": "HASHED",
+   "backfaceCulling": false,
+   "library": null,
+   "vertexColors": true
+  },
+  {
+   "name": "M_Padi_Bulir_3D",
+   "baseColorLinear": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "baseColorSrgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "texture": null,
+   "textureFile": null,
+   "blendMethod": "HASHED",
+   "backfaceCulling": false,
+   "library": null,
+   "vertexColors": true
+  },
+  {
+   "name": "M_Padi_Batang_3D",
+   "baseColorLinear": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "baseColorSrgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.78,
+   "alpha": 1.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "texture": null,
+   "textureFile": null,
+   "blendMethod": "HASHED",
+   "backfaceCulling": false,
+   "library": null,
+   "vertexColors": true
   }
  ],
  "textures": {

@@ -43,6 +43,7 @@ namespace LatarBelakang.EditorTools
             public string textureFile;
             public string blendMethod;
             public bool backfaceCulling;
+            public bool vertexColors;
         }
 
         [System.Serializable]
@@ -61,6 +62,7 @@ namespace LatarBelakang.EditorTools
             PatchMaterials();
             CreateSkyMaterial();
             AssetDatabase.SaveAssets();
+            Padi3DSetup.Apply();
             Debug.Log("[LatarBelakang] Import & material selesai.");
         }
 
@@ -216,6 +218,25 @@ namespace LatarBelakang.EditorTools
                     texDefs.TryGetValue(mat.name, out def);
                 if (def == null)
                     defs.TryGetValue(BaseName(mat.name), out def);
+
+                // Material padi 3D memakai vertex color sebagai Base Color di Blender,
+                // jadi tidak boleh di-remap ke shader Standard (vertex color diabaikan).
+                if (def != null && def.vertexColors)
+                {
+                    var vcolShader = Shader.Find("LatarBelakang/VertexColorLit");
+                    if (vcolShader != null)
+                    {
+                        mat.shader = vcolShader;
+                        mat.SetColor("_Color", Color.white);
+                        mat.SetFloat("_Glossiness", Mathf.Clamp01(1f - def.roughness));
+                        mat.SetFloat("_Metallic", 0f);
+                        mat.SetFloat("_Cull", (int)UnityEngine.Rendering.CullMode.Off);
+                        mat.enableInstancing = true;
+                        EditorUtility.SetDirty(mat);
+                        ok++;
+                        continue;
+                    }
+                }
 
                 if (def != null)
                 {

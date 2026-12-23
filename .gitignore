@@ -33,6 +33,7 @@ sysinfo.txt
 crashlytics-build.properties
 
 # Build outputs
+/Builds/
 *.apk
 *.aab
 *.unitypackage

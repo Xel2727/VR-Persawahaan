@@ -4,7 +4,11 @@ using UnityEngine.XR;
 namespace LatarBelakang
 {
     /// <summary>
-    /// Lokomosi VR paling ringan: smooth move (stick kiri) + snap turn (stick kanan) + gravitasi + lompat.
+    /// Lokomosi VR: smooth move (stick kiri) + snap turn (stick kanan) + gravitasi + lompat.
+    /// Sumber input lewat <see cref="PlayerInputReader"/>, jadi tetap jalan dengan:
+    /// - controller XR (OpenXR),
+    /// - gamepad Bluetooth (Android/Cardboard),
+    /// - keyboard saat uji di Editor.
     /// Tanpa paket XR Interaction Toolkit, jadi tidak menambah beban di Built-in RP.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -20,8 +24,9 @@ namespace LatarBelakang
         public float sprintSpeed = 8.4f;
         public float gravity = -24f;
         public float snapTurnAngle = 30f;
-        [Range(0.5f, 0.95f)] public float snapTurnThreshold = 0.75f;
-        public float snapTurnCooldown = 0.25f;
+
+        [Tooltip("Saat gyro aktif, gerak maju mengikuti arah kepala.")]
+        public bool useHeadDirection = false;
 
         [Tooltip("Balik kalau kontrol terasa terbalik.")]
         public bool invertTurn = false;
@@ -40,10 +45,9 @@ namespace LatarBelakang
         public float runShakeBlend = 6f;
 
         CharacterController _cc;
+        PlayerInputReader _input;
         float _verticalVelocity;
-        float _turnCooldown;
         float _coyoteTimer;
-        bool _jumpHeld;
         bool _jumpQueued;
         bool _xrActive;
 
@@ -54,13 +58,15 @@ namespace LatarBelakang
         void Awake()
         {
             _cc = GetComponent<CharacterController>();
+            _input = GetComponent<PlayerInputReader>();
+            if (_input == null) _input = gameObject.AddComponent<PlayerInputReader>();
+
             if (head == null && Camera.main != null) head = Camera.main.transform;
         }
 
         void Start()
         {
-            var headDevice = InputDevices.GetDeviceAtXRNode(XRNode.Head);
-            _xrActive = headDevice.isValid;
+            _xrActive = InputDevices.GetDeviceAtXRNode(XRNode.Head).isValid;
 
             _cameraOffset = head != null ? head.parent : null;
             if (_cameraOffset != null) _cameraBaseLocalPos = _cameraOffset.localPosition;
@@ -68,9 +74,18 @@ namespace LatarBelakang
 
         void Update()
         {
-            if (!_xrActive) return;
+            // Kalau runtime XR baru aktif setelah Start (mis. Cardboard), cek ulang.
+            if (!_xrActive)
+            {
+                _xrActive = InputDevices.GetDeviceAtXRNode(XRNode.Head).isValid;
+                if (!_xrActive) return;
 
-            _turnCooldown -= Time.deltaTime;
+                // Jangan biarkan DesktopPlayerFallback ikut menggerakkan player.
+                var desktop = GetComponent<DesktopPlayerFallback>();
+                if (desktop != null) desktop.enabled = false;
+            }
+
+            if (_input == null || _input.inputBlocked) return;
 
             // vertikal: gravitasi + lompat
             if (_cc.isGrounded)
@@ -83,23 +98,27 @@ namespace LatarBelakang
                 _coyoteTimer -= Time.deltaTime;
             }
 
-            bool jumpHeld = ReadButton(XRNode.RightHand, CommonUsages.primaryButton);
-            if (_coyoteTimer > 0f && ((jumpHeld && !_jumpHeld) || _jumpQueued))
+            if (_coyoteTimer > 0f && (_input.JumpPressed || _jumpQueued))
             {
                 _jumpQueued = false;
                 _verticalVelocity = Mathf.Sqrt(2f * Mathf.Abs(gravity) * jumpHeight);
                 _coyoteTimer = 0f;
             }
-            _jumpHeld = jumpHeld;
 
             _verticalVelocity += gravity * Time.deltaTime;
 
-            Vector2 stick = ReadAxis(XRNode.LeftHand);
-            Vector2 turnStick = ReadAxis(XRNode.RightHand);
-            bool sprint = ReadButton(XRNode.LeftHand, CommonUsages.gripButton)
-                       || ReadButton(XRNode.LeftHand, CommonUsages.triggerButton);
+            Vector2 stick = _input.Move;
+            bool sprint = _input.Sprint;
 
-            Vector3 forward = head != null ? Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized : transform.forward;
+            // Saat gyro aktif, gerak mengikuti arah kepala.
+            // Tanpa gyro, gerak mengikuti badan (CameraOffset) agar kepala bebas melihat.
+            Transform moveBase = useHeadDirection && head != null
+                ? head
+                : (_cameraOffset != null
+                    ? _cameraOffset
+                    : (head != null ? head : transform));
+
+            Vector3 forward = Vector3.ProjectOnPlane(moveBase.forward, Vector3.up).normalized;
             if (forward.sqrMagnitude < 0.01f) forward = transform.forward;
             Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
 
@@ -115,13 +134,6 @@ namespace LatarBelakang
             bool running = enableRunShake && _xrActive && _cc.isGrounded
                            && sprint && wish.sqrMagnitude > 0.01f;
             UpdateRunShake(running, Time.deltaTime);
-
-            if (_turnCooldown <= 0f && Mathf.Abs(turnStick.x) > snapTurnThreshold)
-            {
-                float dir = Mathf.Sign(turnStick.x) * (invertTurn ? -1f : 1f);
-                transform.Rotate(0f, dir * snapTurnAngle, 0f, Space.World);
-                _turnCooldown = snapTurnCooldown;
-            }
         }
 
         void UpdateRunShake(bool running, float dt)
@@ -149,20 +161,6 @@ namespace LatarBelakang
         public void Jump()
         {
             if (_xrActive) _jumpQueued = true;
-        }
-
-        static Vector2 ReadAxis(XRNode node)
-        {
-            var device = InputDevices.GetDeviceAtXRNode(node);
-            if (device.isValid && device.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 value))
-                return value;
-            return Vector2.zero;
-        }
-
-        static bool ReadButton(XRNode node, InputFeatureUsage<bool> usage)
-        {
-            var device = InputDevices.GetDeviceAtXRNode(node);
-            return device.isValid && device.TryGetFeatureValue(usage, out bool pressed) && pressed;
         }
     }
 }

@@ -1,0 +1,18 @@
+# NPC: Pak Tani
+# Dialog pembuka quest panen berlevel.
+# Format: satu halaman dipisah oleh baris ---
+# Nada: hangat, memberi semangat, seperti mandor panen.
+
+Selamat datang kembali! Padi di petak ini sudah menguning. Hari ini kita panen bersama, dan traktor sudah siap di dekat sini.
+ 
+---
+
+Setiap petak yang kamu masuki dengan traktor akan menghasilkan satu karung. Kualitasnya diundi: sekitar delapan dari sepuluh karung siap panen, sisanya busuk. Karung busuk tidak dihitung untuk target panen.
+
+---
+
+Tugas pertamamu: kumpulkan empat karung siap panen dalam enam puluh detik. Kalau berhasil, target dan waktunya akan naik untuk level berikutnya. Kalau waktu habis, level yang sama akan diulang.
+
+---
+
+Naik traktor, cari ring kuning di petak sawah, dan masuk ke dalamnya. Hati-hati memilih rute agar tidak kehabisan waktu. Selamat memanen!

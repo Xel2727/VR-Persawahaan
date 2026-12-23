@@ -11,25 +11,27 @@ namespace LatarBelakang
         public bool applyPosition = true;
         public bool applyRotation = true;
 
-        bool _xrActive;
+        InputDevice _device;
 
         void Start()
         {
-            var device = InputDevices.GetDeviceAtXRNode(node);
-            _xrActive = device.isValid;
-
-            if (!_xrActive)
+            _device = InputDevices.GetDeviceAtXRNode(node);
+            if (!_device.isValid)
             {
-                // tanpa headset, controller disembunyikan
+                // tanpa controller (mis. Cardboard), objek tangan disembunyikan
                 gameObject.SetActive(false);
             }
         }
 
         void Update()
         {
-            if (!_xrActive) return;
-            if (applyPosition) transform.localPosition = InputTracking.GetLocalPosition(node);
-            if (applyRotation) transform.localRotation = InputTracking.GetLocalRotation(node);
+            if (!_device.isValid) return;
+
+            if (applyPosition && _device.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 position))
+                transform.localPosition = position;
+
+            if (applyRotation && _device.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion rotation))
+                transform.localRotation = rotation;
         }
     }
 }

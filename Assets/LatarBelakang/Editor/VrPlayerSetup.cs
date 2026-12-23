@@ -31,6 +31,78 @@ namespace LatarBelakang.EditorTools
             BuildRig();
         }
 
+        /// <summary>
+        /// Pasang komponen input baru ke Player_VR yang sudah ada tanpa membangun ulang rig.
+        /// Aman dijalankan berulang.
+        /// </summary>
+        [MenuItem("Tools/Latar Belakang/8. Terapkan Kontrol Gamepad", false, 8)]
+        public static void ApplyGamepadControls()
+        {
+            var root = GameObject.Find("Player_VR");
+            if (root == null)
+            {
+                Debug.LogWarning("[LatarBelakang] Player_VR tidak ditemukan di scene aktif.");
+                return;
+            }
+
+            var cam = root.GetComponentInChildren<Camera>(true);
+            Transform head = cam != null ? cam.transform : null;
+
+            if (cam != null)
+            {
+                cam.fieldOfView = 60f;
+                var tracker = cam.GetComponent<VRHeadTracker>();
+                if (tracker != null)
+                {
+                    tracker.applyPosition = false;
+                    tracker.applyRotation = true;
+                }
+
+                var gyro = cam.GetComponent<GyroLook>();
+                if (gyro == null) gyro = cam.gameObject.AddComponent<GyroLook>();
+                gyro.forceGyro = true;
+                gyro.disableXrHeadTracker = true;
+                gyro.disableSmoothLook = true;
+                gyro.moveRelativeToHead = true;
+            }
+
+            var bridge = root.GetComponent<CardboardBridge>();
+            if (bridge != null)
+            {
+                bridge.scanDeviceParamsOnStart = false;
+                bridge.recenterOnStart = true;
+            }
+
+            var input = root.GetComponent<PlayerInputReader>();
+            if (input == null) input = root.AddComponent<PlayerInputReader>();
+
+            var hud = root.GetComponent<InputDebugHUD>();
+            if (hud == null) hud = root.AddComponent<InputDebugHUD>();
+            hud.visibleOnStart = false;
+
+            var locomotion = root.GetComponent<VRPlayerLocomotion>();
+            if (locomotion != null) locomotion.head = head;
+
+            var desktop = root.GetComponent<DesktopPlayerFallback>();
+            if (desktop != null) desktop.head = head;
+
+            EditorUtility.SetDirty(input);
+            EditorUtility.SetDirty(hud);
+            if (locomotion != null) EditorUtility.SetDirty(locomotion);
+            if (desktop != null) EditorUtility.SetDirty(desktop);
+
+            if (PrefabUtility.IsPartOfPrefabInstance(root))
+                PrefabUtility.ApplyPrefabInstance(root, InteractionMode.AutomatedAction);
+            else
+                PrefabUtility.SaveAsPrefabAsset(root, PREFAB_PATH);
+
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            EditorSceneManager.SaveOpenScenes();
+
+            Debug.Log("[LatarBelakang] Kontrol gamepad diterapkan ke Player_VR. " +
+                      "Stick kiri = gerak, stick kanan = snap turn, A/Cross = lompat, LB/LT = sprint.");
+        }
+
         // ---------------------------------------------------------------- XR settings
 
         static void SetupXR()
@@ -153,14 +225,36 @@ namespace LatarBelakang.EditorTools
             var cam = camGo.GetComponent<Camera>();
             cam.nearClipPlane = 0.05f;
             cam.farClipPlane = 4000f;
+            cam.fieldOfView = 60f;
             cam.clearFlags = CameraClearFlags.Skybox;
             cam.allowHDR = false;
             cam.allowMSAA = true;
 
             if (camGo.GetComponent<AudioListener>() == null) camGo.AddComponent<AudioListener>();
-            if (camGo.GetComponent<VRHeadTracker>() == null) camGo.AddComponent<VRHeadTracker>();
+
+            var headTracker = camGo.GetComponent<VRHeadTracker>();
+            if (headTracker == null) headTracker = camGo.AddComponent<VRHeadTracker>();
+            headTracker.applyPosition = false;
+            headTracker.applyRotation = true;
+
+            var gyroLook = camGo.GetComponent<GyroLook>();
+            if (gyroLook == null) gyroLook = camGo.AddComponent<GyroLook>();
+            gyroLook.forceGyro = true;
+            gyroLook.disableXrHeadTracker = true;
+            gyroLook.disableSmoothLook = true;
+            gyroLook.moveRelativeToHead = true;
+
+            if (camGo.GetComponent<CangkulViewmodel>() == null) camGo.AddComponent<CangkulViewmodel>();
 
             var head = camGo.transform;
+
+            // Satu pintu input: gamepad, controller XR, dan keyboard.
+            root.AddComponent<PlayerInputReader>();
+
+            // Stick kanan untuk melihat sekitar dengan halus.
+            var smoothLook = root.AddComponent<SmoothLookController>();
+            smoothLook.input = root.GetComponent<PlayerInputReader>();
+            smoothLook.viewPivot = camOffset.transform;
 
             var locomotion = root.AddComponent<VRPlayerLocomotion>();
             locomotion.head = head;
@@ -187,6 +281,15 @@ namespace LatarBelakang.EditorTools
 
             var spawner = root.AddComponent<PlayerSpawnOnGround>();
             spawner.spawnPoint = spawn != null ? spawn.transform : null;
+
+            // Overlay diagnosa input (F1 untuk sembunyikan).
+            var debugHud = root.AddComponent<InputDebugHUD>();
+            debugHud.visibleOnStart = false;
+
+            // Jembatan Cardboard (aktif hanya saat build Android).
+            var bridge = root.AddComponent<CardboardBridge>();
+            bridge.scanDeviceParamsOnStart = false;
+            bridge.recenterOnStart = true;
 
             CreateHand("LeftHand", XRNode.LeftHand, camOffset.transform, playerLayer);
             CreateHand("RightHand", XRNode.RightHand, camOffset.transform, playerLayer);
